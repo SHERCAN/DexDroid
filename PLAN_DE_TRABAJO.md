@@ -36,10 +36,10 @@ Metodología: pasos pequeños e incrementales. Cada paso compila y queda verific
 
 ## FASE B — Desktop Shell (Fases 1-2 del plan)
 
-### B1. Launcher
-- [ ] Enumerar aplicaciones instaladas con PackageManager (nombre, icono, categoría).
-- [ ] Grilla de apps en Compose + búsqueda.
-- [ ] Abrir apps con Intent launcher.
+### B1. Launcher ✅
+- [x] Enumerar aplicaciones instaladas con PackageManager (nombre, icono, categoría).
+- [x] Grilla de apps en Compose + búsqueda.
+- [x] Abrir apps con Intent launcher (`AppLauncher`).
 
 ### B2. Desktop UI básico
 - [ ] Fondo + área de trabajo + ventana de ejemplo redimensionable.
