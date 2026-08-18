@@ -4,42 +4,25 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.androiddex.desktop.capabilities.CapabilitiesViewModel
+import com.androiddex.desktop.ui.capabilities.CapabilitiesScreen
 import com.androiddex.desktop.ui.theme.AndroidDEXTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val capabilitiesViewModel: CapabilitiesViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             AndroidDEXTheme {
-                MainScreen()
+                val capabilities by capabilitiesViewModel.capabilities.collectAsState()
+                CapabilitiesScreen(capabilities = capabilities)
             }
-        }
-    }
-}
-
-@Composable
-fun MainScreen() {
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            Text(
-                text = "AndroidDEX init OK",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(24.dp)
-            )
         }
     }
 }

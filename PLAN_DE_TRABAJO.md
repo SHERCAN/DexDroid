@@ -19,12 +19,12 @@ Metodología: pasos pequeños e incrementales. Cada paso compila y queda verific
 - [x] Inicializar repositorio git con .gitignore.
 - [x] Criterio: `gradlew assembleDebug` compila (`BUILD SUCCESSFUL in 3m 10s`, APK generada).
 
-### A2. Fase 0 — Detección de capacidades (Viabilidad)
-- [ ] Módulo `DeviceCapabilities`: enumerar displays, detectar pantalla externa, resolución, densidad, orientación, refresh rate.
-- [ ] Detectar dispositivos de entrada (mouse, teclado, touch) vía InputManager.
-- [ ] Suscripción a eventos de conexión/desconexión de displays (DisplayManager.DisplayListener).
-- [ ] UI en vivo que muestra las capacidades detectadas.
-- [ ] Criterio: la app muestra células de detección en tiempo real sin permisos de sistema.
+### A2. Fase 0 — Detección de capacidades (Viabilidad) ✅
+- [x] Módulo `DeviceCapabilities`: enumerar displays, detectar pantalla externa, resolución, densidad, orientación, refresh rate.
+- [x] Detectar dispositivos de entrada (mouse, teclado, touch) vía InputManager.
+- [x] Suscripción a eventos de conexión/desconexión de displays (DisplayManager.DisplayListener).
+- [x] UI en vivo que muestra las capacidades detectadas.
+- [x] Criterio: la app muestra células de detección en tiempo real sin permisos de sistema (`BUILD SUCCESSFUL`).
 
 ### A3. GATE 1 — External Display (demo ejecutable)
 - [ ] Botón "Probar pantalla externa" que lanza un Presentation de Compose en el display secundario.
