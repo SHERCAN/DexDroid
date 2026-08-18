@@ -149,15 +149,15 @@ private fun DisplayInfoCard(display: DisplayInfo) {
 @Composable
 private fun InputSection(input: InputCapabilities) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        InputChip(Icons.Default.Mouse, "Mouse", input.mouseCount)
-        InputChip(Icons.Default.Keyboard, "Teclado", input.keyboardCount)
-        InputChip(Icons.Default.TouchApp, "Touch", input.touchCount)
+        InputChip(Icons.Default.Mouse, "Mouse", input.mouseCount, Modifier.weight(1f))
+        InputChip(Icons.Default.Keyboard, "Teclado", input.keyboardCount, Modifier.weight(1f))
+        InputChip(Icons.Default.TouchApp, "Touch", input.touchCount, Modifier.weight(1f))
     }
 }
 
 @Composable
-private fun InputChip(icon: ImageVector, label: String, count: Int) {
-    Card {
+private fun InputChip(icon: ImageVector, label: String, count: Int, modifier: Modifier = Modifier) {
+    Card(modifier = modifier) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 icon,
@@ -224,4 +224,5 @@ private fun StatusBadge(text: String, active: Boolean) {
         Text(text, style = MaterialTheme.typography.labelSmall, color = content)
     }
 }
+
 
