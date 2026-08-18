@@ -41,10 +41,10 @@ Metodología: pasos pequeños e incrementales. Cada paso compila y queda verific
 - [x] Grilla de apps en Compose + búsqueda.
 - [x] Abrir apps con Intent launcher (`AppLauncher`).
 
-### B2. Desktop UI básico
-- [ ] Fondo + área de trabajo + ventana de ejemplo redimensionable.
-- [ ] Taskbar: botón inicio, apps abiertas (luego), hora/batería/wifi (estado mock primero).
-- [ ] Hito H2: "El dispositivo conectado a un monitor presenta una interfaz de escritorio funcional".
+### B2. Desktop UI básico ✅
+- [x] Fondo + área de trabajo + ventana de ejemplo redimensionable (arrastrable por título).
+- [x] Taskbar: botón inicio (menú), apps abiertas, hora en vivo, batería real, wi-fi, volumen.
+- [x] Hito H2: "El dispositivo conectado a un monitor presenta una interfaz de escritorio funcional" (código listo, validación física pendiente).
 
 ---
 

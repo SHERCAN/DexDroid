@@ -5,7 +5,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.Display
 import androidx.compose.ui.platform.ComposeView
-import com.androiddex.desktop.ui.desktop.DesktopPreviewScreen
+import com.androiddex.desktop.ui.desktop.DesktopShellScreen
 import com.androiddex.desktop.ui.theme.AndroidDEXTheme
 
 /**
@@ -23,7 +23,7 @@ class DesktopPresentation(
             ComposeView(context).apply {
                 setContent {
                     AndroidDEXTheme(darkTheme = true) {
-                        DesktopPreviewScreen(displayName = display.name)
+                        DesktopShellScreen(displayName = display.name)
                     }
                 }
             }
@@ -31,4 +31,5 @@ class DesktopPresentation(
         window?.setDimAmount(0f)
     }
 }
+
 
