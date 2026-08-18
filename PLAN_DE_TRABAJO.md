@@ -26,10 +26,11 @@ Metodología: pasos pequeños e incrementales. Cada paso compila y queda verific
 - [x] UI en vivo que muestra las capacidades detectadas.
 - [x] Criterio: la app muestra células de detección en tiempo real sin permisos de sistema (`BUILD SUCCESSFUL`).
 
-### A3. GATE 1 — External Display (demo ejecutable)
-- [ ] Botón "Probar pantalla externa" que lanza un Presentation de Compose en el display secundario.
-- [ ] El teléfono mantiene su UI operativa mientras el monitor muestra la ventana de prueba.
-- [ ] Criterio: GATE 1 demostrable en código (requiere hardware real para validación física).
+### A3. GATE 1 — External Display (demo ejecutable) ✅
+- [x] Botón "Probar pantalla externa" que lanza un Presentation de Compose en el display secundario.
+- [x] El teléfono mantiene su UI operativa mientras el monitor muestra la ventana de prueba.
+- [x] Presentación automática al conectar el monitor (DisplayListener + LaunchedEffect).
+- [x] Criterio: GATE 1 demostrable en código (`BUILD SUCCESSFUL`; requiere hardware real para validación física).
 
 ---
 

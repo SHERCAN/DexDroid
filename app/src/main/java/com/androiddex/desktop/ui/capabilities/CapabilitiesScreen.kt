@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Mouse
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,7 +37,10 @@ import com.androiddex.desktop.capabilities.DisplayInfo
 import com.androiddex.desktop.capabilities.InputCapabilities
 
 @Composable
-fun CapabilitiesScreen(capabilities: DeviceCapabilities) {
+fun CapabilitiesScreen(
+    capabilities: DeviceCapabilities,
+    onTestExternalDisplay: (() -> Unit)? = null
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -56,6 +60,13 @@ fun CapabilitiesScreen(capabilities: DeviceCapabilities) {
         Spacer(Modifier.height(16.dp))
 
         DeviceInfoCard(capabilities)
+
+        if (capabilities.hasExternalDisplay && onTestExternalDisplay != null) {
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = { onTestExternalDisplay() }) {
+                Text("Probar en pantalla externa")
+            }
+        }
         Spacer(Modifier.height(20.dp))
 
         SectionTitle("Displays detectados", "${capabilities.displays.size}")
@@ -213,3 +224,4 @@ private fun StatusBadge(text: String, active: Boolean) {
         Text(text, style = MaterialTheme.typography.labelSmall, color = content)
     }
 }
+

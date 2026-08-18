@@ -35,5 +35,7 @@ data class DeviceCapabilities(
     val androidVersion: String = "",
     val apiLevel: Int = 0
 ) {
-    val hasExternalDisplay: Boolean get() = displays.any { it.isExternal }
+    val externalDisplays: List<DisplayInfo> get() = displays.filter { it.isExternal }
+    val hasExternalDisplay: Boolean get() = externalDisplays.isNotEmpty()
 }
+
