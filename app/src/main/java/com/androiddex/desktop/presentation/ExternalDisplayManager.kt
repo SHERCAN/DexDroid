@@ -22,7 +22,9 @@ class ExternalDisplayManager(context: Context) {
             return true
         }
         dismiss()
-        return try {
+        return try { 
+        if (display == null) { Log.e(TAG, "display es null"); return false }
+        if (display.displayId == Display.DEFAULT_DISPLAY) { Log.e(TAG, "es display principal"); return false }
             val newPresentation = DesktopPresentation(context, display)
             newPresentation.show()
             presentation = newPresentation
@@ -50,3 +52,4 @@ class ExternalDisplayManager(context: Context) {
         const val TAG = "ExternalDisplay"
     }
 }
+
