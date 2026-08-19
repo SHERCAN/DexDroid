@@ -1,4 +1,4 @@
-package com.androiddex.desktop.ui.launcher
+﻿package com.dexdroid.desktop.ui.launcher
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -40,8 +40,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.androiddex.desktop.launcher.LaunchableApp
-import com.androiddex.desktop.launcher.LauncherViewModel
+import com.dexdroid.desktop.launcher.LaunchableApp
+import com.dexdroid.desktop.launcher.LauncherViewModel
 
 @Composable
 fun LauncherScreen(

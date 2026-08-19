@@ -1,4 +1,4 @@
-package com.androiddex.desktop.capabilities
+﻿package com.dexdroid.desktop.capabilities
 
 import android.content.Context
 import android.hardware.display.DisplayManager

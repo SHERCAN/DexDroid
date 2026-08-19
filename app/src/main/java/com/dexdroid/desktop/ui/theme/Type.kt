@@ -1,4 +1,4 @@
-package com.androiddex.desktop.ui.theme
+﻿package com.dexdroid.desktop.ui.theme
 
 import androidx.compose.material3.Typography
 

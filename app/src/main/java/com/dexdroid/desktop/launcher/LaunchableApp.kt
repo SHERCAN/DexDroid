@@ -1,4 +1,4 @@
-package com.androiddex.desktop.launcher
+﻿package com.dexdroid.desktop.launcher
 
 import android.graphics.drawable.Drawable
 import android.content.pm.ApplicationInfo

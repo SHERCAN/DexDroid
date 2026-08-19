@@ -1,4 +1,4 @@
-package com.androiddex.desktop.capabilities
+﻿package com.dexdroid.desktop.capabilities
 
 import android.app.Application
 import android.os.Build
@@ -12,8 +12,9 @@ import kotlinx.coroutines.flow.stateIn
 /** Expone las capacidades del dispositivo combinadas en un solo StateFlow. */
 class CapabilitiesViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val inputRepo = InputCapabilitiesRepository(app)
+private val inputRepo = InputCapabilitiesRepository(app)
     private val displayRepo = DisplayCapabilitiesRepository(app) { inputRepo.refresh() }
+    private val gate2Repo = Gate2Repository(app)
 
     private val initial = DeviceCapabilities(
         displays = emptyList(),
@@ -29,6 +30,7 @@ class CapabilitiesViewModel(app: Application) : AndroidViewModel(app) {
             DeviceCapabilities(
                 displays = displays,
                 input = input,
+                gate2 = gate2Repo.probe(displays.firstOrNull { it.isExternal }),
                 manufacturer = Build.MANUFACTURER,
                 productName = Build.MODEL,
                 androidVersion = Build.VERSION.RELEASE,

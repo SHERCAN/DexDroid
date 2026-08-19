@@ -1,4 +1,4 @@
-package com.androiddex.desktop.launcher
+﻿package com.dexdroid.desktop.launcher
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

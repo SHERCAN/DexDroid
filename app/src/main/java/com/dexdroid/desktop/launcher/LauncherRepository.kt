@@ -1,4 +1,4 @@
-package com.androiddex.desktop.launcher
+﻿package com.dexdroid.desktop.launcher
 
 import android.content.Context
 import android.content.Intent

@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.androiddex.desktop"
+    namespace = "com.dexdroid.desktop"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.androiddex.desktop"
+        applicationId = "com.dexdroid.desktop"
         minSdk = 36
         targetSdk = 36
         versionCode = 1
@@ -42,6 +42,9 @@ kotlin {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime)
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.savedstate)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)

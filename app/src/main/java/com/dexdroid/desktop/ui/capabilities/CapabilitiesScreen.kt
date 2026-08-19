@@ -1,4 +1,4 @@
-package com.androiddex.desktop.ui.capabilities
+﻿package com.dexdroid.desktop.ui.capabilities
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,14 +32,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.androiddex.desktop.capabilities.DeviceCapabilities
-import com.androiddex.desktop.capabilities.DisplayInfo
-import com.androiddex.desktop.capabilities.InputCapabilities
+import com.dexdroid.desktop.capabilities.DeviceCapabilities
+import com.dexdroid.desktop.capabilities.DisplayInfo
+import com.dexdroid.desktop.capabilities.Gate2Report
+import com.dexdroid.desktop.capabilities.InputCapabilities
 
 @Composable
 fun CapabilitiesScreen(
     capabilities: DeviceCapabilities,
-    onTestExternalDisplay: (() -> Unit)? = null
+    onTestExternalDisplay: (() -> Unit)? = null,
+    onLaunchOnExternalDisplay: (() -> Unit)? = null,
+    onLaunchWithBoundsOnExternalDisplay: (() -> Unit)? = null
 ) {
     Column(
         modifier = Modifier
@@ -48,7 +51,7 @@ fun CapabilitiesScreen(
             .padding(16.dp)
     ) {
         Text(
-            text = "AndroidDEX \u2014 Fase 0: Viabilidad",
+            text = "DEXDROID \u2014 Fase 0: Viabilidad",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.SemiBold
         )
@@ -59,7 +62,7 @@ fun CapabilitiesScreen(
         )
         Spacer(Modifier.height(16.dp))
 
-        DeviceInfoCard(capabilities)
+DeviceInfoCard(capabilities)
 
         if (capabilities.hasExternalDisplay && onTestExternalDisplay != null) {
             Spacer(Modifier.height(12.dp))
@@ -67,6 +70,16 @@ fun CapabilitiesScreen(
                 Text("Probar en pantalla externa")
             }
         }
+        Spacer(Modifier.height(20.dp))
+
+        SectionTitle("GATE 2 \u2014 Lanzar apps de terceros", "setLaunchDisplayId + features")
+        Gate2Card(
+            gate2 = capabilities.gate2,
+            canLaunch = capabilities.hasExternalDisplay &&
+                onLaunchOnExternalDisplay != null,
+            onLaunch = { onLaunchOnExternalDisplay?.invoke() },
+            onLaunchWithBounds = { onLaunchWithBoundsOnExternalDisplay?.invoke() }
+        )
         Spacer(Modifier.height(20.dp))
 
         SectionTitle("Displays detectados", "${capabilities.displays.size}")
@@ -116,6 +129,76 @@ private fun DeviceInfoCard(capabilities: DeviceCapabilities) {
         }
     }
 }
+
+@Composable
+private fun Gate2Card(
+    gate2: Gate2Report,
+    canLaunch: Boolean,
+    onLaunch: () -> Unit,
+    onLaunchWithBounds: () -> Unit
+) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text(
+                "Diagn\u00f3stico",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(8.dp))
+            InfoRow("App de prueba", gate2.targetLabel.ifEmpty { "sin launcher" })
+            InfoRow(
+                "Actividades en 2\u00ba display",
+                yesNo(gate2.activitiesOnSecondaryDisplays)
+            )
+            InfoRow(
+                "Freeform window mgmt",
+                yesNo(gate2.freeformWindowManagement)
+            )
+            InfoRow("Picture-in-picture", yesNo(gate2.pictureInPicture))
+            InfoRow(
+                "Monitorear display p\u00fablico",
+                yesNo(gate2.checkedDisplayIsPublic)
+            )
+            InfoRow(
+                "Lanzamiento permitido",
+                yesNo(gate2.startAllowedOnDisplay)
+            )
+
+            Spacer(Modifier.height(10.dp))
+            StatusBadge(
+                text = gate2.verdict,
+                active = gate2.canLaunchThirdParty
+            )
+
+            if (canLaunch) {
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = onLaunch,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("Lanzar app")
+                    }
+                    Button(
+                        onClick = onLaunchWithBounds,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("Con bounds")
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Prueba emp\u00edrica: la app se abre en el monitor. " +
+                        "Para 'Con bounds' se dimensiona 1080x720 px desde (80,60).",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+private fun yesNo(value: Boolean): String = if (value) "S\u00ed" else "No"
 
 @Composable
 private fun DisplayInfoCard(display: DisplayInfo) {

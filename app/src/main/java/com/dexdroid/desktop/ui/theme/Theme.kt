@@ -1,4 +1,4 @@
-package com.androiddex.desktop.ui.theme
+﻿package com.dexdroid.desktop.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -23,7 +23,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun AndroidDEXTheme(
+fun DexDroidTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit

@@ -1,18 +1,24 @@
-package com.androiddex.desktop.presentation
+﻿package com.dexdroid.desktop.presentation
 
+import android.app.Activity
 import android.content.Context
 import android.util.Log
 import android.view.Display
 import android.view.WindowManager
+import com.dexdroid.desktop.launcher.LaunchableApp
 
 /**
  * Gestiona el ciclo de vida del [DesktopPresentation] sobre el display externo.
  * Deduplica por displayId y se recupera de excepciones de WindowManager
  * (por ejemplo, displays que no admiten presentaciones de apps normales).
  */
-class ExternalDisplayManager(context: Context) {
+class ExternalDisplayManager(
+    context: Context,
+    private val onLaunchApp: (LaunchableApp) -> Unit
+) {
 
-    private val context = context.applicationContext
+    private val hostActivity = context as? Activity
+    private val appContext = context.applicationContext
     private var presentation: DesktopPresentation? = null
 
     val isShowing: Boolean get() = presentation?.isShowing == true
@@ -22,10 +28,10 @@ class ExternalDisplayManager(context: Context) {
             return true
         }
         dismiss()
-        return try { 
-        if (display == null) { Log.e(TAG, "display es null"); return false }
-        if (display.displayId == Display.DEFAULT_DISPLAY) { Log.e(TAG, "es display principal"); return false }
-            val newPresentation = DesktopPresentation(context, display)
+        return try {
+            if (display == null) { Log.e(TAG, "display es null"); return false }
+            if (display.displayId == Display.DEFAULT_DISPLAY) { Log.e(TAG, "es display principal"); return false }
+            val newPresentation = DesktopPresentation(appContext, display, hostActivity, onLaunchApp)
             newPresentation.show()
             presentation = newPresentation
             Log.i(TAG, "Presentation mostrado en display ${display.displayId} (${display.name})")
@@ -52,4 +58,3 @@ class ExternalDisplayManager(context: Context) {
         const val TAG = "ExternalDisplay"
     }
 }
-
